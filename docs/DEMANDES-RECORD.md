@@ -368,8 +368,8 @@ Points d'attention :
 - Ce qui manque ou gêne dans le DS (composant, propriété, état, jeton) : `Modal` donne toujours le focus à son panneau (`panel.current?.focus()` dans son effet), après le montage des enfants : un `autoFocus` sur un `Input` est perdu. Il manque une propriété du type `initialFocus` (un ref ou un sélecteur), ou le respect d'un élément déjà focalisé dans la fenêtre.
 - Contournement provisoire dans Record : un effet de Record redonne le focus au champ juste après celui de la `Modal`, `// TODO DS: D-093`.
 - Priorité : confort
-- Statut : à faire
-- Réponse DS :
+- Statut : codé told-ds v0.67.0
+- Réponse DS : `Modal` accepte `initialFocus` (un ref ou un sélecteur CSS dans la fenêtre). Sans lui, un élément déjà focalisé dans la fenêtre (un `autoFocus`) garde le focus ; sinon le panneau le prend, comme avant. Le focus revient à l'élément qui avait le focus avant l'ouverture. Retirer l'effet de contournement.
 
 ## Demandes de Told Record encore ouvertes (regroupées le 25/11)
 Sens : Told Record vers le DS. Elles étaient dans les pull requests 4 à 8, jamais fusionnées. Les numéros déjà pris sur `main` ont changé : Record a mis à jour ses `TODO DS`. Prochain numéro libre pour Record : **D-094**.
@@ -556,8 +556,8 @@ Sens : Told Record vers le DS. Elles étaient dans les pull requests 4 à 8, jam
 - Ce qui manque ou gêne dans le DS : pas d'icône ciseaux (« scissor » / « cut ») dans le jeu d'icônes.
 - Contournement provisoire dans Record : pas de bouton, seulement Entrée et une aide sous la liste (« Entrée coupe une phrase en deux »).
 - Priorité : confort
-- Statut : à faire
-- Réponse DS :
+- Statut : codé told-ds v0.67.0
+- Réponse DS : Icône `scissor` (HugeIcons « scissor », pleine et en trait), Figma `icon/scissor`. `<Icon name="scissor" />`.
 
 ### D-097 · FileUploader : tutoiement, vidéo, états d'erreur et d'envoi, zone accessible
 - Date, écran Record concerné (fichier, route) : 02/12/2026, fenêtre « Importer une vidéo » (`src/app/(app)/[org]/video-import.tsx`) et page d'une démo Vidéo sans vidéo (`src/app/(app)/[org]/demos/[id]/editor/video-build.tsx`), décision 0070 de Told Record, docs/ux/demo-video.md § 3.2 et § 4.3. Aussi les logos du kit et du co-branding (docs/ux/21 § 6, demande jamais ouverte).
@@ -579,8 +579,8 @@ Sens : Told Record vers le DS. Elles étaient dans les pull requests 4 à 8, jam
 - Ce qui manque ou gêne dans le DS (composant, propriété, état, jeton) : aucune icône `upload`, `volume-high` ou `volume-off` dans le jeu d'icônes.
 - Contournement provisoire dans Record : boutons et pastille sans icône, « avec son » écrit en toutes lettres, `// TODO DS: D-098`.
 - Priorité : confort
-- Statut : à faire
-- Réponse DS :
+- Statut : codé told-ds v0.67.0
+- Réponse DS : Icônes `upload-04`, `volume-high` et `volume-off` (HugeIcons, pleines et en trait), Figma `icon/upload-04`, `icon/volume-high`, `icon/volume-off`.
 
 ## Demandes du DS vers Record (lecteur public)
 

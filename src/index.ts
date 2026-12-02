@@ -84,7 +84,7 @@ export { ChoicePicker, ChoiceThumb } from './components/ChoicePicker/ChoicePicke
 export type { ChoicePickerProps, ChoiceThumbProps } from './components/ChoicePicker/ChoicePicker';
 export { ChoiceIllustration } from './components/ChoicePicker/illustrations';
 export type { ChoiceIllustrationName } from './components/ChoicePicker/illustrations';
-export { EditorHeader, EditorSaveState, EditorChanges, editorHeaderGhostButton, ButtonEditionMenu, EditorSteps } from './components/EditorHeader/EditorHeader';
+export { EditorHeader, EditorSaveState, EditorChanges, ChangesPanel, editorHeaderGhostButton, ButtonEditionMenu, EditorSteps } from './components/EditorHeader/EditorHeader';
 export type { EditorHeaderProps, ButtonEditionMenuProps, EditorStepsProps, EditorStep } from './components/EditorHeader/EditorHeader';
 // v0.10.0
 export { AiTag, AiNotice } from './components/Ai/Ai';
@@ -164,8 +164,8 @@ export { ContentBlock, ConsentBlock, ConsentPreview, InputLink, SecondaryBlock, 
 export type { ContentBlockProps, ConsentBlockProps, InputLinkProps, SecondaryBlockProps, SecondaryBlockType, PresetProps, PresetType, BlockStateProps, QuestionEditLabels } from './components/QuestionEdit/QuestionEdit';
 export { DataTable, ColumnPicker, SaveReportModal, reportColors, NpsScoreLabel, npsCategory, TruncatedText, CellText, CellNumber, CellLanguage, CellDevice, CellRating, CellChoices, CellLink, CellConsent } from './components/DataTable/DataTable';
 export type { DataTableProps, DataTableColumn, SortState, SaveReportModalProps, SaveReportModalLabels, SaveReportResult, SavedReport, ColumnPickerProps, ColumnPickerGroup, ColumnPickerItem, NpsCategory, Device } from './components/DataTable/DataTable';
-export { Popover, Menu, TooltipTrigger, Accordion, AccordionItem, Toaster, toast, dismissToast, SidePanel, ScrollArea, useAnchoredPosition } from './components/Overlay/Overlay';
-export type { PopoverProps, MenuProps, TooltipTriggerProps, AccordionProps, AccordionItemProps, ToastOptions, SidePanelProps, ScrollAreaProps, Placement } from './components/Overlay/Overlay';
+export { Popover, Menu, TooltipTrigger, Accordion, AccordionItem, Toaster, toast, dismissToast, SidePanel, ScrollArea, FirstTimeTip, useAnchoredPosition } from './components/Overlay/Overlay';
+export type { PopoverProps, MenuProps, TooltipTriggerProps, AccordionProps, AccordionItemProps, ToastOptions, SidePanelProps, ScrollAreaProps, FirstTimeTipProps, Placement } from './components/Overlay/Overlay';
 export { Toldie, toldieFor, randomToldie, TOLDIE_NAMES } from './components/Toldie/Toldie';
 export type { ToldieProps, ToldieName } from './components/Toldie/Toldie';
 export { AmbientBackground } from './components/Ambient/AmbientBackground';
@@ -174,3 +174,4 @@ export { GuidedPlayer } from './components/RecordPlayer/GuidedPlayer';
 export type { GuidedPlayerProps, GuidedStep, GuidedOverlay, GuidedRect, GuidedScreen, GuidedPlayerLabels } from './components/RecordPlayer/GuidedPlayer';
 export { ValueCorrection, ValueMarker } from './components/RecordPlayer/ValueCorrection';
 export type { ValueCorrectionProps, ValueMarkerProps, ValueCorrectionLabels } from './components/RecordPlayer/ValueCorrection';
+export type { ChangesPanelProps } from './components/EditorHeader/EditorHeader';

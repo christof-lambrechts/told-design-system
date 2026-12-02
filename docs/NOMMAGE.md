@@ -53,7 +53,9 @@ Figma a été renommé ; les instances des maquettes restent liées. Dans le cod
 | `TooltipTrigger` | TooltipTrigger | Tooltip | infobulle au survol et au focus. Codé v0.63.0 |
 | `Accordion` | Accordion, AccordionItem | Accordion | sections repliables hors panneau d'options. Codé v0.63.0 |
 | `Toaster` | Toaster, `toast()` | Toast | file de notifications. Codé v0.63.0 |
-| `SidePanel` | SidePanel | SidePanel | panneau latéral à droite (page Modals). Codé v0.63.0 |
+| `SidePanel` | SidePanel | SidePanel | panneau latéral à droite (page Modals). Codé v0.63.0 ; `mode` overlay | split et `navigation` « 12 sur 96 » en v0.67.0 |
+| `FirstTimeTip` | FirstTimeTip | FirstTimeTip | conseil de première fois ancré, non modal (page Tooltip). Codé v0.67.0 |
+| `ChangesPanel` | ChangesPanel | ChangesPanel | détail des changements non publiés, dans un Popover sur `EditorChanges` (page Headers). Codé v0.67.0 |
 | `ScrollArea` | ScrollArea | ScrollBar | zone qui défile avec ombres. Codé v0.63.0 |
 | `Toldie` (25/11) | Toldie, toldieFor, randomToldie | Toldies (rounded-square, full) | logo par défaut d'une équipe ou organisation ; ProjectSwitcher `toldie`, `logoUrl` (Figma `hasImage`). Codé v0.64.0 |
 | `InputLink` | InputLink | InputLink | un bouton lien (texte + adresse). Codé v0.61.0 |

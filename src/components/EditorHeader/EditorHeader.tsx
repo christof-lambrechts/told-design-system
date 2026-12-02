@@ -1,7 +1,8 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { Logo } from '../Logo/Logo';
 import { Icon, type IconName } from '../Icon/Icon';
 import { ButtonTab } from '../Tabs/Tabs';
+import { Button } from '../Button/Button';
 import styles from './EditorHeader.module.css';
 
 export interface EditorHeaderProps {
@@ -46,13 +47,48 @@ export function EditorSaveState({ children, saving }: { children: ReactNode; sav
   );
 }
 
-/** Pastille « 3 changements non publiés », cliquable pour voir le détail. */
-export function EditorChanges({ children, onClick }: { children: ReactNode; onClick?: () => void }) {
+/** Pastille « 3 changements non publiés », avec chevron : à poser en `trigger` d'un Popover qui contient ChangesPanel (point 81). */
+export const EditorChanges = forwardRef<HTMLButtonElement, { children: ReactNode } & ButtonHTMLAttributes<HTMLButtonElement>>(function EditorChanges({ children, className, ...rest }, ref) {
   return (
-    <button type="button" className={[styles.pill, styles.changes].join(' ')} onClick={onClick}>
+    <button ref={ref} type="button" className={[styles.pill, styles.changes, className].filter(Boolean).join(' ')} {...rest}>
       <span className={[styles.dot, styles.dotChanges].join(' ')} />
       {children}
+      <Icon name="arrow-down-01" size={14} />
     </button>
+  );
+});
+
+export interface ChangesPanelProps {
+  /** « Enregistré il y a 12 s ». */
+  saved: ReactNode;
+  /** Qui voit quoi : [{ label: 'L’équipe', value: 'voit le brouillon' }, { label: 'Visiteurs', value: 'la version 3, en ligne' }]. */
+  audiences?: { label: ReactNode; value: ReactNode }[];
+  /** Les changements non publiés (titre court, détail facultatif). */
+  changes?: { label: ReactNode; detail?: ReactNode }[];
+  onPublish?: () => void;
+  onDiscard?: () => void;
+  labels?: { changesTitle?: string; publish?: string; discard?: string };
+}
+
+/** ChangesPanel : détail de l'état du brouillon (point 81 des maquettes) : enregistrement, qui voit quoi, liste des changements, publier ou annuler. */
+export function ChangesPanel({ saved, audiences, changes, onPublish, onDiscard, labels }: ChangesPanelProps) {
+  return (
+    <div className={styles.cp}>
+      <p className={styles.cpSaved}><span className={[styles.dot, styles.dotSaved].join(' ')} />{saved}</p>
+      {audiences && <dl className={styles.cpAud}>{audiences.map((a, i) => <div key={i}><dt>{a.label}</dt><dd>{a.value}</dd></div>)}</dl>}
+      {changes && changes.length > 0 && (
+        <>
+          <p className={styles.cpTitle}>{labels?.changesTitle ?? `${changes.length} changement${changes.length > 1 ? 's' : ''} non publié${changes.length > 1 ? 's' : ''}`}</p>
+          <ul className={styles.cpList}>{changes.map((c, i) => <li key={i}><span className={styles.cpItem}>{c.label}</span>{c.detail && <span className={styles.cpDetail}>{c.detail}</span>}</li>)}</ul>
+        </>
+      )}
+      {(onPublish || onDiscard) && (
+        <div className={styles.cpActions}>
+          {onDiscard && <Button size="sm" color="neutral" variant="ghost" onClick={onDiscard}>{labels?.discard ?? 'Annuler les modifications'}</Button>}
+          {onPublish && <Button size="sm" onClick={onPublish}>{labels?.publish ?? 'Publier les modifications'}</Button>}
+        </div>
+      )}
+    </div>
   );
 }
 

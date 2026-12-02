@@ -4,7 +4,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { Icon, type IconName } from '../Icon/Icon';
-import { ButtonIcon } from '../Button/Button';
+import { Button, ButtonIcon } from '../Button/Button';
 import { DropdownMenu } from '../Select/Select';
 import { Tooltip as TooltipBubble, type TooltipDirection } from '../Tooltip/Tooltip';
 import { Toast, type ToastType } from '../Toast/Toast';
@@ -277,33 +277,64 @@ export interface SidePanelProps {
   footer?: ReactNode;
   /** Largeur (480 par défaut). */
   width?: number;
-  /** Fond assombri derrière le panneau (vrai par défaut). */
+  /** Fond assombri derrière le panneau (vrai par défaut). Ignoré en `mode="split"`. */
   overlay?: boolean;
+  /**
+   * overlay : par-dessus la page (portail, Échap et le voile ferment).
+   * split : rendu à sa place, il pousse le contenu (à poser dans une colonne, ex. Layout `right`) ; pleine hauteur, bord à bord.
+   */
+  mode?: 'overlay' | 'split';
+  /** Navigation entre éléments (« 1 sur 96 ») : précédent et suivant dans l'en-tête. */
+  navigation?: { index: number; total: number; onPrevious?: () => void; onNext?: () => void; label?: (i: number, total: number) => string };
   closeLabel?: string;
+  previousLabel?: string;
+  nextLabel?: string;
 }
 
-/** SidePanel : panneau qui glisse depuis la droite (D-070) : en-tête, contenu qui défile, pied. Échap et le fond ferment ; le focus revient. */
-export function SidePanel({ open, onClose, title, description, children, footer, width = 480, overlay = true, closeLabel = 'Fermer' }: SidePanelProps) {
+/** SidePanel (tiroir) : panneau à droite (D-070, point 81 des maquettes), par-dessus (`overlay`) ou en colonne qui pousse le contenu (`split`), avec navigation « 1 sur N » en option : en-tête, contenu qui défile, pied. Échap et le fond ferment ; le focus revient. */
+export function SidePanel({ open, onClose, title, description, children, footer, width = 480, overlay = true, mode = 'overlay', navigation, closeLabel = 'Fermer', previousLabel = 'Précédent', nextLabel = 'Suivant' }: SidePanelProps) {
   const panel = useRef<HTMLDivElement>(null); const tid = useId();
+  const split = mode === 'split';
+  const close = useRef(onClose); close.current = onClose;
+  useEffect(() => {
+    if (!open || split) return;
+    const prev = document.activeElement as HTMLElement | null; panel.current?.focus();
+    return () => { prev?.focus?.(); };
+  }, [open, split]);
   useEffect(() => {
     if (!open) return;
-    const prev = document.activeElement as HTMLElement | null; panel.current?.focus();
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    const k = (e: KeyboardEvent) => {
+      if (split && !panel.current?.contains(document.activeElement)) return;
+      if (e.key === 'Escape') close.current();
+    };
     document.addEventListener('keydown', k);
-    return () => { document.removeEventListener('keydown', k); prev?.focus?.(); };
-  }, [open, onClose]);
+    return () => document.removeEventListener('keydown', k);
+  }, [open, split]);
   if (!open) return null;
+  const nav = navigation && (
+    <div className={styles.sideNav}>
+      <ButtonIcon icon="arrow-up-01" label={previousLabel} appearance="ghost" size="sm" onClick={navigation.onPrevious} disabled={!navigation.onPrevious || navigation.index <= 1} />
+      <span className={styles.sideCount} aria-live="polite">{navigation.label ? navigation.label(navigation.index, navigation.total) : `${navigation.index} sur ${navigation.total}`}</span>
+      <ButtonIcon icon="arrow-down-01" label={nextLabel} appearance="ghost" size="sm" onClick={navigation.onNext} disabled={!navigation.onNext || navigation.index >= navigation.total} />
+    </div>
+  );
+  const body = (
+    <div ref={panel} role={split ? 'complementary' : 'dialog'} aria-modal={split ? undefined : overlay} aria-labelledby={tid} tabIndex={-1}
+      className={split ? styles.sideSplit : styles.side} style={{ width }}>
+      <header className={styles.sideHead}>
+        <div className={styles.sideTitles}><h2 id={tid} className={styles.sideTitle}>{title}</h2>{description && <p className={styles.sideDesc}>{description}</p>}</div>
+        {nav}
+        <ButtonIcon icon="cancel-01" label={closeLabel} appearance="ghost" size="sm" onClick={onClose} />
+      </header>
+      <div className={styles.sideBody}>{children}</div>
+      {footer && <footer className={styles.sideFoot}>{footer}</footer>}
+    </div>
+  );
+  if (split) return body;
   return createPortal(
     <div className={styles.sideRoot} data-theme="light">
       {overlay && <div className={styles.sideOverlay} onClick={onClose} aria-hidden="true" />}
-      <div ref={panel} role="dialog" aria-modal={overlay} aria-labelledby={tid} tabIndex={-1} className={styles.side} style={{ width }}>
-        <header className={styles.sideHead}>
-          <div className={styles.sideTitles}><h2 id={tid} className={styles.sideTitle}>{title}</h2>{description && <p className={styles.sideDesc}>{description}</p>}</div>
-          <ButtonIcon icon="cancel-01" label={closeLabel} appearance="ghost" size="sm" onClick={onClose} />
-        </header>
-        <div className={styles.sideBody}>{children}</div>
-        {footer && <footer className={styles.sideFoot}>{footer}</footer>}
-      </div>
+      {body}
     </div>,
     document.body,
   );
@@ -321,5 +352,58 @@ export function ScrollArea({ children, maxHeight, className, ...rest }: ScrollAr
     <div ref={ref} onScroll={check} tabIndex={0} aria-label={rest['aria-label']} className={cx(styles.scroll, edges.top && styles.scrollTop, edges.bottom && styles.scrollBottom, className)} style={{ maxHeight }}>
       {children}
     </div>
+  );
+}
+
+/* =================================================================== Conseil de première fois (point 81) */
+export interface FirstTimeTipProps {
+  /** L'élément visé (bouton, zone) : la bulle s'accroche à lui. */
+  children: ReactElement;
+  open: boolean;
+  /** « Compris » ou Échap. */
+  onClose: () => void;
+  /** « Ne plus afficher » : l'app retient le choix (absent = lien masqué). */
+  onNeverShow?: () => void;
+  title: ReactNode;
+  text: ReactNode;
+  /** Position dans la série (« 1 sur 3 ») ; trois conseils au plus par parcours. */
+  step?: number;
+  total?: number;
+  placement?: Placement;
+  labels?: { gotIt?: string; neverShow?: string; counter?: (step: number, total: number) => string };
+}
+
+/**
+ * FirstTimeTip : bulle affichée une seule fois, à la première ouverture d'un écran clé (builder, ancres, publication).
+ * Titre, compteur, texte, « Ne plus afficher » et « Compris ». Ne prend pas le focus (non modale) ; Échap ferme.
+ * L'app décide quand l'ouvrir et retient « Ne plus afficher ».
+ */
+export function FirstTimeTip({ children, open, onClose, onNeverShow, title, text, step, total, placement = 'bottom-start', labels }: FirstTimeTipProps) {
+  const [wrap, setWrap] = useState<HTMLSpanElement | null>(null);
+  const anchor = anchorOf(wrap);
+  const [layer, setLayer] = useState<HTMLDivElement | null>(null);
+  const tid = useId();
+  const pos = useAnchoredPosition(anchor, layer, open, placement, 10);
+  const close = useRef(onClose); close.current = onClose;
+  useEffect(() => { if (!open) return; const k = (e: KeyboardEvent) => { if (e.key === 'Escape') close.current(); }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [open]);
+  const counter = step && total ? (labels?.counter ? labels.counter(step, total) : `${step} sur ${total}`) : null;
+  return (
+    <>
+      <span ref={setWrap} className={styles.anchor} data-ds-anchor="">{children}</span>
+      {open && createPortal(
+        <div ref={setLayer} role="dialog" aria-modal="false" aria-labelledby={tid} data-theme="light" className={styles.tipCard} style={pos}>
+          <div className={styles.tipHead}>
+            <p id={tid} className={styles.tipTitle}>{title}</p>
+            {counter && <span className={styles.tipCount}>{counter}</span>}
+          </div>
+          <p className={styles.tipBody}>{text}</p>
+          <div className={styles.tipActions}>
+            {onNeverShow && <button type="button" className={styles.tipLink} onClick={() => { onNeverShow(); onClose(); }}>{labels?.neverShow ?? 'Ne plus afficher'}</button>}
+            <Button size="sm" onClick={onClose}>{labels?.gotIt ?? 'Compris'}</Button>
+          </div>
+        </div>,
+        document.body,
+      )}
+    </>
   );
 }

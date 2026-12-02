@@ -3,6 +3,17 @@
 Chaque version a un tag Git (`vX.Y.Z`). Pour en choisir une dans un projet :
 `npm install github:christof-lambrechts/told-design-system#v0.3.0`
 
+## v0.67.0 · 02/12/2026
+
+Point 81 des maquettes (en-tête de l'éditeur, tiroir) et demandes de Told Record D-093, D-096, D-098.
+- **SidePanel** (Figma : set `mode` overlay | split, booléen `hasNavigation`) : `mode="split"` pose le panneau dans la page, à côté du contenu, sans voile ni ombre (filet à gauche). `navigation` (`index`, `total`, `onPrevious`, `onNext`) ajoute « 12 sur 96 » et les flèches précédent / suivant dans l'en-tête.
+- **FirstTimeTip** (nouveau, page Tooltip) : conseil de première fois ancré sur un élément, non modal, titre, texte, étape « 3 sur 3 », « Ne plus afficher » et « Compris ». Se ferme sur Échap.
+- **ChangesPanel** (nouveau, page Headers) : détail du brouillon à ouvrir depuis `EditorChanges` (qui prend un chevron) : enregistrement, ce que voient l'équipe et les visiteurs, liste des changements, Publier ou Annuler.
+- **EditorHeaderTold** (Figma) : « Partager et Aperçu » devient un Aperçu scindé (Aperçu + chevron, menu « Aperçu dans Told » / « Voir sur mon site »).
+- **Modal** (D-093) : `initialFocus` (ref ou sélecteur) ; un `autoFocus` dans la fenêtre est respecté ; le focus revient à l'élément d'origine à la fermeture.
+- **Icônes** (D-096, D-098) : `scissor`, `upload-04`, `volume-high`, `volume-off`, pleines et en trait.
+- Story Éditeur › Aperçu, brouillon, conseil, tiroir.
+
 ## v0.66.0 · 26/11/2026
 
 Demandes de Told Record D-089 et D-086 (page Résultat des données fictives).

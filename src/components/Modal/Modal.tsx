@@ -1,4 +1,4 @@
-import { cloneElement, isValidElement, useCallback, useEffect, useId, useRef, useState, type MouseEvent as RMouseEvent, type ReactElement, type ReactNode } from 'react';
+import { cloneElement, isValidElement, useCallback, useEffect, useId, useRef, useState, type MouseEvent as RMouseEvent, type ReactElement, type ReactNode, type RefObject } from 'react';
 import { ButtonIcon } from '../Button/Button';
 import styles from './Modal.module.css';
 
@@ -11,6 +11,11 @@ export interface ModalProps {
   /** Bouton qui ouvre la modale (D-074) : il reçoit onClick et aria-haspopup. Le focus y revient à la fermeture. */
   trigger?: ReactElement;
   defaultOpen?: boolean;
+  /**
+   * Élément qui reçoit le focus à l'ouverture (D-093) : une ref ou un sélecteur CSS dans la fenêtre (ex. « input »).
+   * Sans valeur : un élément déjà focalisé dans la fenêtre (autoFocus) garde le focus, sinon la fenêtre elle-même (confirmation).
+   */
+  initialFocus?: RefObject<HTMLElement | null> | string;
   /** Pour `footer` : une fonction reçoit `close` (ex. bouton Annuler). */
   title: ReactNode;
   /** Une phrase : ce qui se passe et ce que la personne peut faire. */
@@ -32,7 +37,7 @@ export interface ModalProps {
 }
 
 /** Modal (ModalBase 6234:9287) : fenêtre de 500, rayon 12, en-tête 40/40/20, contenu 12/40, pied 20/40/40. Échap et clic sur le voile ferment. */
-export function Modal({ open: openProp, onClose: onCloseProp, onOpenChange, trigger, defaultOpen = false, title, description, header, children, footer, divider, hasClose = true, width = 500, closeLabel = 'Fermer', centered }: ModalProps) {
+export function Modal({ initialFocus, open: openProp, onClose: onCloseProp, onOpenChange, trigger, defaultOpen = false, title, description, header, children, footer, divider, hasClose = true, width = 500, closeLabel = 'Fermer', centered }: ModalProps) {
   const tid = useId();
   const panel = useRef<HTMLDivElement>(null);
   const [inner, setInner] = useState(defaultOpen);
@@ -43,13 +48,28 @@ export function Modal({ open: openProp, onClose: onCloseProp, onOpenChange, trig
     onClick: (e: RMouseEvent) => { t.props.onClick?.(e); if (e.defaultPrevented) return; if (openProp === undefined) setInner(true); onOpenChange?.(true); },
     'aria-haspopup': 'dialog',
   }) : null;
+  // Élément à qui rendre le focus à la fermeture, lu avant que la fenêtre ne s'affiche (un autoFocus le déplacerait).
+  const returnTo = useRef<HTMLElement | null>(null);
+  const wasOpen = useRef(false);
+  if (open && !wasOpen.current && typeof document !== 'undefined') returnTo.current = document.activeElement as HTMLElement | null;
+  wasOpen.current = !!open;
+  const focusTarget = useRef(initialFocus); focusTarget.current = initialFocus;
+  // Focus à l'ouverture et retour du focus à la fermeture : une seule fois par ouverture.
   useEffect(() => {
     if (!open) return;
-    const prev = document.activeElement as HTMLElement | null;
-    panel.current?.focus();
+    const prev = returnTo.current;
+    const p = panel.current;
+    const f = focusTarget.current;
+    const target = typeof f === 'string' ? p?.querySelector<HTMLElement>(f) : f?.current;
+    if (target) target.focus();
+    else if (!p?.contains(document.activeElement)) p?.focus();
+    return () => { prev?.focus?.(); };
+  }, [open]);
+  useEffect(() => {
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose?.(); };
     document.addEventListener('keydown', onKey);
-    return () => { document.removeEventListener('keydown', onKey); prev?.focus?.(); };
+    return () => document.removeEventListener('keydown', onKey);
   }, [open, onClose]);
   if (!open) return triggerEl;
   const body = typeof children === 'function' ? children(onClose) : children;
