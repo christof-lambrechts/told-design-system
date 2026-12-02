@@ -559,10 +559,6 @@ Sens : Told Record vers le DS. Elles étaient dans les pull requests 4 à 8, jam
 - Statut : à faire
 - Réponse DS :
 
-## Demandes du DS vers Record (lecteur public)
-
-Le lecteur public (`packages/player`, paquet autonome léger) reste dans le dépôt Record : le DS ne le code pas. Il le décrit ici ; la conversation Code l'applique et répond sous la demande.
-
 ### D-097 · FileUploader : tutoiement, vidéo, états d'erreur et d'envoi, zone accessible
 - Date, écran Record concerné (fichier, route) : 02/12/2026, fenêtre « Importer une vidéo » (`src/app/(app)/[org]/video-import.tsx`) et page d'une démo Vidéo sans vidéo (`src/app/(app)/[org]/demos/[id]/editor/video-build.tsx`), décision 0070 de Told Record, docs/ux/demo-video.md § 3.2 et § 4.3. Aussi les logos du kit et du co-branding (docs/ux/21 § 6, demande jamais ouverte).
 - Besoin (ce que l'écran doit faire) : une zone de dépôt qui accepte une vidéo, dit l'action au tutoiement, montre une erreur sous la zone, un état « en cours » avec progression, et reste utilisable au clavier.
@@ -585,6 +581,10 @@ Le lecteur public (`packages/player`, paquet autonome léger) reste dans le dép
 - Priorité : confort
 - Statut : à faire
 - Réponse DS :
+
+## Demandes du DS vers Record (lecteur public)
+
+Le lecteur public (`packages/player`, paquet autonome léger) reste dans le dépôt Record : le DS ne le code pas. Il le décrit ici ; la conversation Code l'applique et répond sous la demande.
 
 ### D-015 · Annonce et avatar du lecteur alignés sur Figma (20/11, validé par Christof)
 - Référence Figma : page `🧩 Organismes / RecordPlayer` : **AnnouncementSlide** (`8848:676`), exemples `9111:572` (progression en haut) et `9110:659` (progression en bas), **RecordAvatar** (`9102:2242`).
