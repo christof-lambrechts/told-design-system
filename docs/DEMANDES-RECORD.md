@@ -563,6 +563,29 @@ Sens : Told Record vers le DS. Elles étaient dans les pull requests 4 à 8, jam
 
 Le lecteur public (`packages/player`, paquet autonome léger) reste dans le dépôt Record : le DS ne le code pas. Il le décrit ici ; la conversation Code l'applique et répond sous la demande.
 
+### D-097 · FileUploader : tutoiement, vidéo, états d'erreur et d'envoi, zone accessible
+- Date, écran Record concerné (fichier, route) : 02/12/2026, fenêtre « Importer une vidéo » (`src/app/(app)/[org]/video-import.tsx`) et page d'une démo Vidéo sans vidéo (`src/app/(app)/[org]/demos/[id]/editor/video-build.tsx`), décision 0070 de Told Record, docs/ux/demo-video.md § 3.2 et § 4.3. Aussi les logos du kit et du co-branding (docs/ux/21 § 6, demande jamais ouverte).
+- Besoin (ce que l'écran doit faire) : une zone de dépôt qui accepte une vidéo, dit l'action au tutoiement, montre une erreur sous la zone, un état « en cours » avec progression, et reste utilisable au clavier.
+- Ce qui manque ou gêne dans le DS (composant, propriété, état, jeton) :
+  - le titre par défaut vouvoie (« Glisser & déposer votre fichier ») et le sous-texte « ou parcourir les fichiers (formats acceptés : …) » n'est pas réglable : on voudrait « ou choisis un fichier » et des formats lisibles (« MP4, WebM ou MOV ») au lieu des extensions brutes ;
+  - l'illustration est une image : il faudrait une variante vidéo (ou une prop `illustration`) ;
+  - pas d'état `error` (bordure et message reliés par aria-describedby) ni `busy` (ProgressBar et libellé, aria-busy) ;
+  - toute la zone n'est pas un bouton : au clavier, seul « parcourir » est atteignable, et la zone n'a pas de nom accessible ;
+  - pour les logos : état rempli avec aperçu sur un fond imposé, actions Remplacer et Retirer.
+- Contournement provisoire dans Record : pas de zone de dépôt ; un bouton « Choisir une vidéo » (Button) sous le titre « Ajoute une vidéo » et les formats en texte, Alert d'erreur au-dessus, ProgressBar à part, `// TODO DS: D-097`.
+- Priorité : important (les vidéos), confort (les logos)
+- Statut : à faire
+- Réponse DS :
+
+### D-098 · Icônes « envoi » et « son »
+- Date, écran Record concerné (fichier, route) : 02/12/2026, carte « Vidéo » de l'accueil (pastille « Importer », `src/app/(app)/[org]/format-cards.tsx`), bouton « Importer une vidéo » d'un projet, ligne « avec son / sans son » d'une démo Vidéo (docs/ux/demo-video.md § 2 et § 4.2).
+- Besoin (ce que l'écran doit faire) : une icône d'envoi de fichier (flèche vers le haut ou nuage) et deux icônes de son (haut-parleur, haut-parleur barré), dans le jeu HugeIcons du DS, pleines et en trait.
+- Ce qui manque ou gêne dans le DS (composant, propriété, état, jeton) : aucune icône `upload`, `volume-high` ou `volume-off` dans le jeu d'icônes.
+- Contournement provisoire dans Record : boutons et pastille sans icône, « avec son » écrit en toutes lettres, `// TODO DS: D-098`.
+- Priorité : confort
+- Statut : à faire
+- Réponse DS :
+
 ### D-015 · Annonce et avatar du lecteur alignés sur Figma (20/11, validé par Christof)
 - Référence Figma : page `🧩 Organismes / RecordPlayer` : **AnnouncementSlide** (`8848:676`), exemples `9111:572` (progression en haut) et `9110:659` (progression en bas), **RecordAvatar** (`9102:2242`).
 - Fichiers Record : `packages/player/src/announcement.ts` et `announcement.css`, `packages/demo-format` (réglages).
