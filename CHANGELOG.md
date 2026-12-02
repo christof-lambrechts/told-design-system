@@ -3,6 +3,13 @@
 Chaque version a un tag Git (`vX.Y.Z`). Pour en choisir une dans un projet :
 `npm install github:christof-lambrechts/told-design-system#v0.3.0`
 
+## v0.68.0 · 02/12/2026
+
+Point 83 des maquettes (en-tête de l'éditeur).
+- **EditorHeader** : Annuler et Rétablir dans la sous-barre, avant « Enregistré » (Figma `hasUndo`, Construire seulement). Props `onUndo`, `onRedo`, `canUndo`, `canRedo`, `undoLabel`, `redoLabel` ; boutons désactivés quand il n'y a rien à annuler ou à rétablir ; info-bulle qui dit ce qui sera annulé et le raccourci. Les raccourcis clavier restent à brancher par l'app. Composant `EditorHistory` exporté.
+- **Plus de badge de statut** dans l'en-tête : le point à côté de Diffuser suffit. Figma : calque et propriété `hasStatus` supprimés d'EditorHeaderTold, icône du type de contenu retirée aussi.
+- Figma : Aperçu scindé au style inverse, texte et icônes en blanc ; onglet « Historique » de la sous-barre Diffuser conservé.
+
 ## v0.67.0 · 02/12/2026
 
 Point 81 des maquettes (en-tête de l'éditeur, tiroir) et demandes de Told Record D-093, D-096, D-098.

@@ -19,6 +19,8 @@ export const EnTete: StoryObj = {
       <div style={{ minHeight: 420 }}>
         <EditorHeader
           start={<><ButtonIcon icon="grid-view" label="Menu" size="sm" className={editorHeaderGhostButton} /><Breadcrumb theme="dark" items={[{ label: 'Mon projet' }]} current="Satisfaction après une action" /></>}
+          onUndo={() => {}} onRedo={() => {}} canUndo canRedo={false}
+          undoLabel="Annuler la modification du titre · Ctrl + Z" redoLabel="Rétablir · Ctrl + Maj + Z"
           end={<>
             <ButtonGroup appearance="inverse">
               <Button size="sm" iconLeft="view">Aperçu</Button>

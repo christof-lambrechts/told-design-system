@@ -6,7 +6,6 @@ import { Breadcrumb } from '../Breadcrumb/Breadcrumb';
 import { AvatarGroup } from '../Avatar/AvatarGroup';
 import { Button, ButtonIcon } from '../Button/Button';
 import { ButtonTab } from '../Tabs/Tabs';
-import { Badge } from '../Badge/Badge';
 
 const meta = { title: 'Composants/Navigation/En-tête éditeur Record', component: EditorHeader, parameters: { layout: 'fullscreen' } } satisfies Meta<typeof EditorHeader>;
 export default meta;
@@ -14,10 +13,16 @@ export default meta;
 const Header = ({ status }: { status: 'brouillon' | 'relecture' | 'publiee' }) => {
   const [t, setT] = useState('Créer une facture');
   const [tab, setTab] = useState('steps');
-  const badge = { brouillon: <Badge dot color="light-gray">Brouillon</Badge>, relecture: <Badge dot color="orange">En relecture</Badge>, publiee: <Badge dot color="green">Publiée</Badge> }[status];
+  const [history, setHistory] = useState(['Créer une facture']);
+  const [future, setFuture] = useState<string[]>([]);
+  const rename = (v: string) => { setHistory(h => [...h, v]); setFuture([]); setT(v); };
+  const undo = () => { const prev = history[history.length - 2]; if (prev === undefined) return; setFuture(f => [t, ...f]); setHistory(h => h.slice(0, -1)); setT(prev); };
+  const redo = () => { const [next, ...rest] = future; if (next === undefined) return; setFuture(rest); setHistory(h => [...h, next]); setT(next); };
   return (
     <EditorHeader
-      start={<><ButtonIcon icon="grid-view" label="Menu" size="sm" className={editorHeaderGhostButton} /><Breadcrumb theme="dark" items={[{ label: 'Inqom' }]} current={t} onRename={setT} /></>}
+      start={<><ButtonIcon icon="grid-view" label="Menu" size="sm" className={editorHeaderGhostButton} /><Breadcrumb theme="dark" items={[{ label: 'Inqom' }]} current={t} onRename={rename} /></>}
+      onUndo={undo} onRedo={redo} canUndo={history.length > 1} canRedo={future.length > 0}
+      undoLabel="Annuler la modification du titre · Ctrl + Z" redoLabel="Rétablir · Ctrl + Maj + Z"
       end={<>
         <AvatarGroup surface="dark" people={[{ name: 'Camille Martin', color: 'teal' }, { name: 'Jonathan Morel', color: 'pink' }]} />
         <Button size="sm" color="neutral" variant="secondary-outline" className={editorHeaderGhostButton}>Demander une relecture</Button>
@@ -31,7 +36,6 @@ const Header = ({ status }: { status: 'brouillon' | 'relecture' | 'publiee' }) =
       status={<>
         <EditorSaveState>Enregistré il y a 12 s</EditorSaveState>
         {status === 'publiee' && <EditorChanges>3 changements non publiés</EditorChanges>}
-        {badge}
       </>}
     />
   );

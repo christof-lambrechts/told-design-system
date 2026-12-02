@@ -84,7 +84,7 @@ export { ChoicePicker, ChoiceThumb } from './components/ChoicePicker/ChoicePicke
 export type { ChoicePickerProps, ChoiceThumbProps } from './components/ChoicePicker/ChoicePicker';
 export { ChoiceIllustration } from './components/ChoicePicker/illustrations';
 export type { ChoiceIllustrationName } from './components/ChoicePicker/illustrations';
-export { EditorHeader, EditorSaveState, EditorChanges, ChangesPanel, editorHeaderGhostButton, ButtonEditionMenu, EditorSteps } from './components/EditorHeader/EditorHeader';
+export { EditorHeader, EditorHistory, EditorSaveState, EditorChanges, ChangesPanel, editorHeaderGhostButton, ButtonEditionMenu, EditorSteps } from './components/EditorHeader/EditorHeader';
 export type { EditorHeaderProps, ButtonEditionMenuProps, EditorStepsProps, EditorStep } from './components/EditorHeader/EditorHeader';
 // v0.10.0
 export { AiTag, AiNotice } from './components/Ai/Ai';

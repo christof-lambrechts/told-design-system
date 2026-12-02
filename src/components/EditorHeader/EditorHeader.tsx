@@ -2,7 +2,8 @@ import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { Logo } from '../Logo/Logo';
 import { Icon, type IconName } from '../Icon/Icon';
 import { ButtonTab } from '../Tabs/Tabs';
-import { Button } from '../Button/Button';
+import { Button, ButtonIcon } from '../Button/Button';
+import { TooltipTrigger } from '../Overlay/Overlay';
 import styles from './EditorHeader.module.css';
 
 export interface EditorHeaderProps {
@@ -14,12 +15,22 @@ export interface EditorHeaderProps {
   end: ReactNode;
   /** Sous-navigation : ButtonTab (Étapes, Écran de fin, Design). */
   tabs?: ReactNode;
-  /** Droite de la sous-navigation : EditorSaveState, EditorChanges, Badge de statut. */
+  /** Droite de la sous-navigation : EditorSaveState, EditorChanges. Pas de badge de statut (point 83) : le point à côté de Diffuser suffit. */
   status?: ReactNode;
+  /** Annuler (point 83, Figma `hasUndo`, Construire seulement). Sans `onUndo`, les boutons ne s'affichent pas. */
+  onUndo?: () => void;
+  onRedo?: () => void;
+  /** false : bouton désactivé (rien à annuler). */
+  canUndo?: boolean;
+  canRedo?: boolean;
+  /** Info-bulles, ex. « Annuler la modification du titre · Ctrl + Z » (⌘ + Z sur Mac). */
+  undoLabel?: string;
+  redoLabel?: string;
 }
 
 /** EditorHeader : gabarit des en-têtes EditorHeaderRecord (8749:4650) et EditorHeaderTold (1018:36318), toujours sombre. Barre de 60 en trois colonnes ; sous-navigation de 44 (absente en V1 de Record). Les enfants héritent du thème sombre. */
-export function EditorHeader({ start, center, end, tabs, status }: EditorHeaderProps) {
+export function EditorHeader({ start, center, end, tabs, status, onUndo, onRedo, canUndo = false, canRedo = false, undoLabel = 'Annuler · Ctrl + Z', redoLabel = 'Rétablir · Ctrl + Maj + Z' }: EditorHeaderProps) {
+  const history = onUndo ? <EditorHistory onUndo={onUndo} onRedo={onRedo} canUndo={canUndo} canRedo={canRedo} undoLabel={undoLabel} redoLabel={redoLabel} /> : null;
   return (
     <header className={styles.header} data-theme="dark">
       <div className={[styles.main, center ? styles.withCenter : ''].filter(Boolean).join(' ')}>
@@ -27,13 +38,27 @@ export function EditorHeader({ start, center, end, tabs, status }: EditorHeaderP
         <div className={styles.center}>{center}</div>
         <div className={styles.end}>{end}</div>
       </div>
-      {(tabs || status) && (
+      {(tabs || status || history) && (
         <div className={styles.sub}>
           <div role="tablist" className={styles.tabs}>{tabs}</div>
-          <div className={styles.status}>{status}</div>
+          <div className={styles.status}>{history}{status}</div>
         </div>
       )}
     </header>
+  );
+}
+
+/** Annuler et Rétablir de la sous-barre (point 83) : ButtonIcon ghost sm, info-bulle qui dit ce qui sera annulé et le raccourci. Désactivés quand il n'y a rien à annuler ou à rétablir. Les raccourcis clavier sont branchés par l'app. */
+export function EditorHistory({ onUndo, onRedo, canUndo = false, canRedo = false, undoLabel = 'Annuler · Ctrl + Z', redoLabel = 'Rétablir · Ctrl + Maj + Z' }: { onUndo: () => void; onRedo?: () => void; canUndo?: boolean; canRedo?: boolean; undoLabel?: string; redoLabel?: string }) {
+  return (
+    <span className={styles.history}>
+      <TooltipTrigger content={undoLabel} placement="bottom" enabled={canUndo}>
+        <ButtonIcon icon="undo" label={undoLabel} appearance="ghost" size="sm" onClick={onUndo} disabled={!canUndo} />
+      </TooltipTrigger>
+      <TooltipTrigger content={redoLabel} placement="bottom" enabled={canRedo}>
+        <ButtonIcon icon="redo" label={redoLabel} appearance="ghost" size="sm" onClick={onRedo} disabled={!canRedo || !onRedo} />
+      </TooltipTrigger>
+    </span>
   );
 }
 

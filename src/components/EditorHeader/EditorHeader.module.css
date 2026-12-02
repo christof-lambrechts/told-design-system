@@ -45,3 +45,5 @@
 .cpItem { font: var(--font-weight-medium) 13px / 18px var(--font-family-body); }
 .cpDetail { font: var(--font-weight-regular) 12px / 16px var(--font-family-body); color: var(--content-muted-default); }
 .cpActions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 12px; border-top: 1px solid var(--neutral-border-divider); }
+
+.history { display: inline-flex; align-items: center; gap: 2px; margin-right: 4px; }
