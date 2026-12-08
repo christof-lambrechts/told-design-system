@@ -3,6 +3,10 @@
 Chaque version a un tag Git (`vX.Y.Z`). Pour en choisir une dans un projet :
 `npm install github:christof-lambrechts/told-design-system#v0.3.0`
 
+## v0.69.1 · 08/12/2026
+
+- Layout `background="tint"` : contour des cartes en Neutral/border/default (le filet subtle ne se voyait plus sur la teinte). Figma aligné.
+
 ## v0.69.0 · 08/12/2026
 
 Point 85 des maquettes (Accueil H-03).

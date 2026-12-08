@@ -16,4 +16,4 @@
 /* Point 85 : colonne latérale (hasAside) et fond teinté (background=tint). */
 .aside { flex: none; margin-left: 12px; overflow: auto; box-shadow: none; }
 .tint { background: var(--brand-surface-default); }
-.tint .card { box-shadow: none; }
+.tint .card { box-shadow: none; border-color: var(--neutral-border-default); }
