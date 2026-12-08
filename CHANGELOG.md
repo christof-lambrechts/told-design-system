@@ -3,6 +3,15 @@
 Chaque version a un tag Git (`vX.Y.Z`). Pour en choisir une dans un projet :
 `npm install github:christof-lambrechts/told-design-system#v0.3.0`
 
+## v0.69.0 · 08/12/2026
+
+Point 85 des maquettes (Accueil H-03).
+- **Layout / AppLayout** `type="page"` : `background="tint"` (fond Brand/surface/default, cartes sans ombre) et `aside` (seconde carte blanche de 380 à droite, 12 d'écart, sans ombre ; `asideWidth`). Figma : axe `background` neutral | tint sur Layout, booléen `hasAside` sur type=page.
+- **ProjectSwitcher** `appearance="filled"` : sans contour, fond Brand/surface/tint, pour le fond teinté.
+- **NotificationItem** : marges 12 à gauche et 16 à droite, écart 12, pastille « Non lu » centrée sur la ligne du titre.
+- **TopBar** : la recherche rétrécit jusqu'à 120 dans une carte étroite ; Figma : SearchBar sur une ligne, coupé par « … ».
+- Story Gabarits › Layout › page · Accueil avec colonne, fond teinté.
+
 ## v0.68.1 · 08/12/2026
 
 - **ProjectSwitcher** `appearance="outline"` (sélecteur de projet du menu) : plus de contour, fond Ink/alpha/3 (noir 3 % en clair, blanc 3 % en sombre). Nouveaux jetons `--black-alpha-3`, `--white-alpha-3`, `--ink-alpha-3`.

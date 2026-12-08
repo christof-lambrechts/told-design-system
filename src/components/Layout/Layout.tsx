@@ -11,6 +11,11 @@ export interface LayoutPageProps {
   /** TopBar (titre, recherche, actions), en haut de la carte. */
   topbar?: ReactNode;
   children: ReactNode;
+  /** Fond de page : `neutral` ou `tint` (Brand/surface/default, cartes sans ombre). */
+  background?: 'neutral' | 'tint';
+  /** Colonne latérale (Figma `hasAside`), carte blanche de 380 à droite. */
+  aside?: ReactNode;
+  asideWidth?: number;
   className?: string;
 }
 
@@ -65,7 +70,7 @@ export type LayoutProps = LayoutPageProps | LayoutEditorProps | LayoutAnalyserPr
 export function Layout(props: LayoutProps) {
   if (props.type === 'page' || props.type === 'settings') {
     const p = props;
-    return <AppLayout sidebar={p.sidebar} topbar={p.topbar} className={p.className}>{p.children}</AppLayout>;
+    return <AppLayout sidebar={p.sidebar} topbar={p.topbar} background={p.background} aside={p.aside} asideWidth={p.asideWidth} className={p.className}>{p.children}</AppLayout>;
   }
   if (props.type === 'editor') {
     return <EditorLayout header={props.header} left={props.left} right={props.right} content={props.content} leftWidth={props.leftWidth} rightWidth={props.rightWidth}>{props.children}</EditorLayout>;

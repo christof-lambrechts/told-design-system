@@ -7,5 +7,5 @@
 .description { margin: 0; font: var(--font-weight-regular) var(--body-12-size) / var(--body-12-line-height) var(--font-family-body); color: var(--content-muted-default); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .spacer { flex: 1; }
 .intent { flex: 1; min-width: 0; padding: 0 10px; }
-.search { flex: 0 1 320px; min-width: 200px; }
+.search { flex: 0 1 320px; min-width: 120px; } /* point 85 : rétrécit dans une carte étroite (page avec colonne latérale) */
 .options { flex: none; display: flex; align-items: center; gap: 4px; }

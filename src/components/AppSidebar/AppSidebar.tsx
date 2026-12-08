@@ -169,7 +169,8 @@ export interface ProjectSwitcherProps extends TriggerAttrs {
   /** Ouvre le menu des projets et des organisations (ou poser le composant en `trigger` d'un Menu). */
   open?: boolean;
   /** default : sans contour ; outline : liseré (menu transparent). */
-  appearance?: 'default' | 'outline';
+  /** `filled` (point 85) : sans contour, fond Brand/surface/tint, pour le fond de page teinté (Layout background="tint"). */
+  appearance?: 'default' | 'outline' | 'filled';
   /** Version repliée : l'initiale seule. */
   compact?: boolean;
 }
@@ -178,7 +179,7 @@ export interface ProjectSwitcherProps extends TriggerAttrs {
 export const ProjectSwitcher = forwardRef<HTMLButtonElement, ProjectSwitcherProps>(function ProjectSwitcher({ project, organization, initials: _initials, logo, logoUrl, toldie, toldieSeed, open, appearance = 'default', compact, className, ...rest }, ref) {
   const mark = logo ?? (logoUrl ? <img src={logoUrl} alt="" className={styles.psImg} /> : <Toldie name={toldie ?? toldieFor(toldieSeed ?? project)} size={32} radius={8} />);
   return (
-    <button ref={ref} type="button" className={cx(styles.ps, appearance === 'outline' && styles.psOutline, compact && styles.psCompact, className)}
+    <button ref={ref} type="button" className={cx(styles.ps, appearance === 'outline' && styles.psOutline, appearance === 'filled' && styles.psFilled, compact && styles.psCompact, className)}
       aria-haspopup="menu" aria-expanded={open}
       aria-label={compact ? `Projet : ${project}${organization ? `, ${organization}` : ''}` : undefined} {...rest}>
       <span className={styles.psIni} aria-hidden="true">{mark}</span>

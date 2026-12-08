@@ -13,3 +13,7 @@
 .filled .topbar > * { border-bottom: 0 !important; }
 /* menu=filled : le trait sous l'en-tête commence à l'icône et finit au bouton de droite (retrait 24). */
 .filled .topbar::after { content: ''; position: absolute; left: 24px; right: 24px; bottom: 0; height: 1px; background: var(--neutral-border-default); }
+/* Point 85 : colonne latérale (hasAside) et fond teinté (background=tint). */
+.aside { flex: none; margin-left: 12px; overflow: auto; box-shadow: none; }
+.tint { background: var(--brand-surface-default); }
+.tint .card { box-shadow: none; }

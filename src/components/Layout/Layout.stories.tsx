@@ -9,6 +9,8 @@ import { Button } from '../Button/Button';
 import { ButtonTab } from '../Tabs/Tabs';
 import { NavButtonItem } from '../Nav/NavButtonItem';
 import { TopBar } from '../TopBar/TopBar';
+import { NotificationItem } from '../Notifications/Notifications';
+import { TextTab } from '../Tabs/Tabs';
 
 const meta = {
   title: 'Gabarits/Layout',
@@ -36,6 +38,20 @@ export const Page: StoryObj = {
   name: 'page · Accueil et listes',
   render: () => { const m = main('told'); return <Full><Layout type="page" sidebar={<AppSidebar {...m} switcher={<ProjectSwitcher project="Mon premier projet" organization="Mon entreprise" appearance="outline" />} account={account} />}
     topbar={<TopBar title="Told" icon="layers-01" description="4 Told · 2 en ligne · 1 brouillon" search action={<Button iconLeft="add-01">Créer un Told</Button>} />}>
+    <div style={{ padding: 24 }}>Contenu de la page.</div></Layout></Full>; },
+};
+
+/** Point 85 (H-03 · Accueil) : fond teinté, colonne « Dernières activités », sélecteur de projet filled. */
+export const PageAside: StoryObj = {
+  name: 'page · Accueil avec colonne, fond teinté',
+  render: () => { const m = main('told'); return <Full><Layout type="page" background="tint" sidebar={<AppSidebar {...m} switcher={<ProjectSwitcher project="Mon premier projet" organization="Mon entreprise" appearance="filled" />} account={account} />}
+    topbar={<TopBar title="Accueil" description="Dernières activités et statistiques" search action={<Button iconLeft="add-01">Nouveau Told</Button>} />}
+    aside={<div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}><strong>Dernières activités</strong><Button variant="tertiary" size="sm">Tout marquer comme lu</Button></div>
+      <div style={{ display: 'flex', gap: 4 }}><TextTab selected>7 derniers jours</TextTab><TextTab>30 derniers jours</TextTab></div>
+      <NotificationItem unread title="42 nouvelles réponses au NPS" message="Relance NPS des clients payants · score moyen +12" time="Il y a 2 h" />
+      <NotificationItem title="Told publié" message="Satisfaction après une action" time="Hier" icon="type-questionnaire" />
+    </div>}>
     <div style={{ padding: 24 }}>Contenu de la page.</div></Layout></Full>; },
 };
 

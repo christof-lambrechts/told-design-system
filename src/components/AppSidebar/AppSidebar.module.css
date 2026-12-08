@@ -36,6 +36,7 @@
 .ps { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 9px; width: 100%; min-width: 0; padding: 6px 10px; border-radius: var(--component-cards-md); cursor: pointer; }
 .ps:hover { background: var(--neutral-surface-muted); }
 .ps:focus-visible { box-shadow: var(--focus-ring); }
+.psFilled { background: var(--brand-surface-tint); border-radius: var(--component-cards-xl); }
 .psOutline { background: var(--ink-alpha-3); border-radius: var(--component-cards-xl); }
 .psCompact { width: auto; padding: 4px; }
 .psIni { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--component-cards-sm); background: var(--brand-surface-tint); color: var(--content-brand-default-on-light); font-size: var(--body-12-size); font-weight: 600; overflow: hidden; }

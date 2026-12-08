@@ -12,8 +12,8 @@
 .empty { margin: 24px 0; text-align: center; font-size: 13px; color: var(--content-subtle-default); }
 .footer { padding: 6px 10px; border-top: 1px solid var(--neutral-border-subtle); }
 
-/* NotificationItem (7967:10662) : 376 × 80, marge 9/10, écart 10. */
-.item { all: unset; box-sizing: border-box; display: flex; align-items: flex-start; gap: 10px; width: 100%; min-height: 80px; padding: 9px 10px; border-radius: var(--component-cards-md); cursor: pointer; }
+/* NotificationItem (7967:10662) : 376 × 80, marges 9 / 16 / 9 / 12, écart 12 (point 85) ; pastille centrée sur la ligne du titre. */
+.item { all: unset; box-sizing: border-box; display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 80px; padding: 9px 16px 9px 12px; border-radius: var(--component-cards-md); cursor: pointer; }
 .item:hover { background: var(--neutral-surface-subtle); }
 .item:focus-visible { outline: 2px solid var(--content-default-selected); outline-offset: -2px; }
 .unread { background: var(--brand-surface-default); }
@@ -23,4 +23,4 @@
 .title { font-size: 13px; line-height: 18px; font-weight: var(--font-weight-semibold); }
 .message { font-size: 12px; line-height: 16px; color: var(--content-subtle-default); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .time { font-size: 12px; line-height: 16px; color: var(--content-subtle-default); }
-.dot { flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: var(--content-default-selected); }
+.dot { flex: none; width: 8px; height: 8px; margin-top: 5px; border-radius: 50%; background: var(--content-default-selected); }
