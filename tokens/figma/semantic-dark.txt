@@ -256,6 +256,7 @@
 --illustration-accent-subtle:var(--blue-alpha-20)
 --ink-default:var(--white-white-100)
 --paper-default:var(--brand-neutral-950)
+--ink-alpha-3:var(--white-alpha-3)
 --ink-alpha-5:var(--white-alpha-5)
 --ink-alpha-10:var(--white-alpha-10)
 --ink-alpha-12:var(--white-alpha-12)

@@ -3,6 +3,11 @@
 Chaque version a un tag Git (`vX.Y.Z`). Pour en choisir une dans un projet :
 `npm install github:christof-lambrechts/told-design-system#v0.3.0`
 
+## v0.68.1 · 08/12/2026
+
+- **ProjectSwitcher** `appearance="outline"` (sélecteur de projet du menu) : plus de contour, fond Ink/alpha/3 (noir 3 % en clair, blanc 3 % en sombre). Nouveaux jetons `--black-alpha-3`, `--white-alpha-3`, `--ink-alpha-3`.
+- Point 84 (Figma) : l'icône des boutons reprend la couleur du libellé. Les composants Button, ButtonIcon et ButtonDropdown étaient justes ; 21 instances du fichier DS avaient perdu cette couleur, dont l'action « Nouveau Told » de TopBar. Rien à changer dans le code (les icônes suivent déjà `currentColor`).
+
 ## v0.68.0 · 02/12/2026
 
 Point 83 des maquettes (en-tête de l'éditeur).
